@@ -1,0 +1,113 @@
+:root {
+  --cp-accent: #6c63ff;
+  --cp-accent-hover: #574fd6;
+  --cp-bg: #ffffff;
+  --cp-surface: #f7f7fb;
+  --cp-border: #e0dff5;
+  --cp-text: #1a1a2e;
+  --cp-text-muted: #6b6b8a;
+  --cp-error: #e53e3e;
+  --cp-success: #38a169;
+  --cp-radius: 12px;
+  --cp-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 4px 16px rgba(108,99,255,0.15);
+  --cp-z: 2147483647;
+}
+#cryptopad-overlay {
+  position: fixed; inset: 0; z-index: var(--cp-z);
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10,10,30,0.6);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  animation: cryptopad-fade-in 0.18s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+@keyframes cryptopad-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.cryptopad-card {
+  background: var(--cp-bg); border-radius: var(--cp-radius);
+  box-shadow: var(--cp-shadow); width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px); overflow-y: auto;
+  animation: cryptopad-slide-up 0.22s cubic-bezier(0.34,1.56,0.64,1);
+  color: var(--cp-text); position: relative;
+}
+@keyframes cryptopad-slide-up {
+  from { transform: translateY(24px) scale(0.97); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+.cryptopad-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--cp-border);
+}
+.cryptopad-title { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
+.cryptopad-close {
+  background: none; border: none; cursor: pointer; font-size: 22px;
+  line-height: 1; color: var(--cp-text-muted); padding: 2px 6px;
+  border-radius: 6px; transition: background 0.15s, color 0.15s;
+}
+.cryptopad-close:hover { background: var(--cp-surface); color: var(--cp-text); }
+.cryptopad-tabs { display: flex; padding: 12px 20px 0; }
+.cryptopad-tab {
+  flex: 1; padding: 8px 0; border: none; background: none; cursor: pointer;
+  font-size: 14px; font-weight: 600; color: var(--cp-text-muted);
+  border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s;
+}
+.cryptopad-tab:hover { color: var(--cp-accent); }
+.cryptopad-tab--active { color: var(--cp-accent); border-bottom-color: var(--cp-accent); }
+.cryptopad-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+.cryptopad-label {
+  font-size: 12px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.5px; color: var(--cp-text-muted);
+}
+.cryptopad-input-field {
+  width: 100%; border: 1.5px solid var(--cp-border); border-radius: 8px;
+  padding: 10px 12px; font-size: 14px; font-family: inherit;
+  color: var(--cp-text); background: var(--cp-surface); outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s; box-sizing: border-box; resize: vertical;
+}
+.cryptopad-input-field:focus {
+  border-color: var(--cp-accent);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.15); background: #fff;
+}
+.cryptopad-textarea { font-family: "SF Mono","Fira Code","Consolas",monospace; font-size: 13px; line-height: 1.5; }
+.cryptopad-output { color: var(--cp-text-muted); word-break: break-all; }
+.cryptopad-pass-row { display: flex; gap: 8px; align-items: center; }
+.cryptopad-pass-row .cryptopad-input-field { flex: 1; }
+.cryptopad-toggle-pass {
+  background: var(--cp-surface); border: 1.5px solid var(--cp-border);
+  border-radius: 8px; padding: 8px 10px; cursor: pointer;
+  font-size: 16px; line-height: 1; flex-shrink: 0; transition: background 0.15s;
+}
+.cryptopad-toggle-pass:hover { background: var(--cp-border); }
+.cryptopad-remember-row { margin: -2px 0 4px; }
+.cryptopad-checkbox-label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--cp-text-muted); cursor: pointer; user-select: none;
+}
+.cryptopad-checkbox-label input[type="checkbox"] { accent-color: var(--cp-accent); width: 14px; height: 14px; cursor: pointer; }
+.cryptopad-btn {
+  border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px;
+  font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: background 0.15s, transform 0.1s, opacity 0.15s;
+}
+.cryptopad-btn:active { transform: scale(0.97); }
+.cryptopad-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.cryptopad-btn--primary { background: var(--cp-accent); color: #fff; width: 100%; margin-top: 4px; }
+.cryptopad-btn--primary:hover:not(:disabled) { background: var(--cp-accent-hover); }
+.cryptopad-btn--copy {
+  background: var(--cp-surface); color: var(--cp-accent);
+  border: 1.5px solid var(--cp-border); width: 100%;
+}
+.cryptopad-btn--copy:hover { background: var(--cp-border); }
+.cryptopad-error {
+  background: #fff5f5; border: 1.5px solid #fed7d7; border-radius: 8px;
+  padding: 10px 12px; font-size: 13px; color: var(--cp-error);
+}
+.cryptopad-result-block { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.cryptopad-toast {
+  position: absolute; bottom: 20px; left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--cp-success); color: #fff; padding: 8px 20px;
+  border-radius: 20px; font-size: 13px; font-weight: 600;
+  pointer-events: none; opacity: 0; transition: opacity 0.2s, transform 0.2s;
+  white-space: nowrap; box-shadow: 0 4px 12px rgba(56,161,105,0.35);
+}
+.cryptopad-toast--visible { opacity: 1; transform: translateX(-50%) translateY(0); }

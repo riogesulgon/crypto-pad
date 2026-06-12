@@ -1,0 +1,12 @@
+{
+  "name": "cryptopad-icon-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Icon generation tooling for CryptoPad Chrome extension",
+  "scripts": {
+    "generate-icons": "node generate-icons.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.4"
+  }
+}
